@@ -12,8 +12,10 @@ class Comment(BaseModel):
     
     id_post = ForeignKeyField(
         Post,
+        field=Post.id,
+        column_name="id_post",
         backref="comments",
-        on_delete="RESTRICT"
+        on_delete="RESTRICT",
     )
 
     class Meta:

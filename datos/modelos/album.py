@@ -10,8 +10,10 @@ class Album(BaseModel):
     
     id_user = ForeignKeyField(
         User,
+        field=User.id,
+        column_name="id_user",
         backref="albums",
-        on_delete="RESTRICT"
+        on_delete="RESTRICT",
     )
 
     class Meta:

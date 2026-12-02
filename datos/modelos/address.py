@@ -13,8 +13,10 @@ class Address(BaseModel):
     
     id_geo = ForeignKeyField(
         Geo,
+        field=Geo.id,
+        column_name="id_geo",
         backref="addresses",
-        on_delete="RESTRICT"
+        on_delete="RESTRICT",
     )
 
     class Meta:

@@ -11,8 +11,10 @@ class Post(BaseModel):
     
     userId = ForeignKeyField(
         User,
+        field=User.id,
+        column_name="userId",
         backref="posts",
-        on_delete="RESTRICT"
+        on_delete="RESTRICT",
     )
 
     class Meta:

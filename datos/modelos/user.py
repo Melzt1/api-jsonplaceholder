@@ -15,14 +15,18 @@ class User(BaseModel):
 
     id_address = ForeignKeyField(
         Address,
+        field=Address.id,
+        column_name="id_address",
         backref="users",
-        on_delete="RESTRICT"
+        on_delete="RESTRICT",
     )
-    
+
     id_company = ForeignKeyField(
         Company,
+        field=Company.id,
+        column_name="id_company",
         backref="users",
-        on_delete="RESTRICT"
+        on_delete="RESTRICT",
     )
 
     class Meta:
