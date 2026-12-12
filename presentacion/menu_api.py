@@ -1,12 +1,25 @@
 """Menús para seleccionar grupos de datos y operaciones de JSONPlaceholder."""
 
-from auxiliares import grupos
+from auxiliares import (
+    grupos,
+    VOLVER_MENU_PRINCIPAL,
+    SELECCIONE_OPCION,
+    OPCION_NO_VALIDA
+)
 from presentacion.presentacion_posts import (
     obtener_posts,
     obtener_post_por_id,
     crear_post,
     actualizar_post,
     eliminar_post
+)
+
+from presentacion.presentacion_albums import (
+    obtener_albums,
+    obtener_album_por_id,
+    crear_album,
+    actualizar_album,
+    eliminar_album
 )
 
 
@@ -24,15 +37,38 @@ def menu_posts():
         print("\n=== Operaciones de posts ===")
         for opcion, (metodo, _) in acciones.items():
             print(f"{opcion}. {metodo}")
-        print("6. Volver al menú principal")
+        print(VOLVER_MENU_PRINCIPAL)
 
-        seleccion = input("Seleccione una operación [1-6]: ").strip()
+        seleccion = input(SELECCIONE_OPCION).strip()
         if seleccion == "6":
             return
         if seleccion in acciones:
             acciones[seleccion][1]()
         else:
-            print("Opción no válida. Intente nuevamente.")
+            print(OPCION_NO_VALIDA)
+
+def menu_albums():
+    acciones = {
+        "1": ("GET (todas)", obtener_albums),
+        "2": ("GET por ID", obtener_album_por_id),
+        "3": ("POST", crear_album),
+        "4": ("PUT", actualizar_album),
+        "5": ("DELETE", eliminar_album),
+    }
+
+    while True:
+        print("\n=== Operaciones de albums ===")
+        for opcion, (metodo, _) in acciones.items():
+            print(f"{opcion}. {metodo}")
+        print(VOLVER_MENU_PRINCIPAL)
+
+        seleccion = input(SELECCIONE_OPCION).strip()
+        if seleccion == "6":
+            return
+        if seleccion in acciones:
+            acciones[seleccion][1]()
+        else:
+            print(OPCION_NO_VALIDA)            
 
 
 def menu_principal():
@@ -48,6 +84,9 @@ def menu_principal():
             print(f"Grupo seleccionado: {grupo}")
             if grupo == "posts":
                 menu_posts()
+                continue
+            elif grupo == "albums":
+                menu_albums()
                 continue
             else:
                 print(
