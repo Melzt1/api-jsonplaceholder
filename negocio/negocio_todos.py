@@ -17,7 +17,7 @@ def get_todos(tabla: PrettyTable):
             'Id': 10,
             'Id Usuario': 10,
             'Título': 30,
-            'Completado': 20
+            'Estado': 20
         }
 
         for todo in respuesta.json():

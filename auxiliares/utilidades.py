@@ -1,4 +1,4 @@
-from auxiliares.validaciones import validar_correo
+from auxiliares.validaciones import validar_correo, validar_url
 
 def solicitar_entero(mensaje):
     while True:
@@ -48,3 +48,11 @@ def solicitar_correo(mensaje):
         if validar_correo(correo):
             return correo
         print("El correo no tiene un formato válido.")
+
+
+def solicitar_url(mensaje):
+    while True:
+        url = solicitar_texto(mensaje).strip()
+        if validar_url(url):
+            return url
+        print("La URL no tiene un formato válido.")

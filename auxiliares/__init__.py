@@ -19,7 +19,8 @@ from auxiliares.utilidades import(
     solicitar_entero_en_rango,
     solicitar_id_usuario,
     solicitar_si_no,
-    solicitar_correo
+    solicitar_correo,
+    solicitar_url
 )
 
 from auxiliares.mensajes import(
