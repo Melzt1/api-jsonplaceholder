@@ -78,7 +78,7 @@ def update_post(post_id, user_id, title, body):
         if respuesta.content:
             print(f'Info de la publicación: {respuesta.json()}')
     else:
-        print('No se pudo actualizar la publicación.')
+        print(f'No se pudo actualizar la publicación {post_id}.')
 
 def delete_post(post_id):
     """Elimina la publicación indicada por su ID."""
@@ -87,4 +87,4 @@ def delete_post(post_id):
     if _respuesta_exitosa(respuesta):
         print(f'Publicación {post_id} eliminada con éxito.')
     else:
-        print('No se pudo eliminar la publicación.')
+        print(f'No se pudo eliminar la publicación {post_id}.')

@@ -1,3 +1,5 @@
+from auxiliares.validaciones import validar_correo
+
 def solicitar_entero(mensaje):
     while True:
         try:
@@ -29,7 +31,7 @@ def solicitar_id_usuario():
 
 
 def solicitar_si_no(mensaje):
-    afirmativas = {'S', 'SI', 'SÍ'}
+    afirmativas = {'S', 'SI'}
     negativas = {'N', 'NO'}
     while True:
         respuesta = input(mensaje).strip().upper()
@@ -38,3 +40,11 @@ def solicitar_si_no(mensaje):
         if respuesta in negativas:
             return False
         print("Respuesta no válida. Ingrese S o N.")
+
+
+def solicitar_correo(mensaje):
+    while True:
+        correo = solicitar_texto(mensaje).strip()
+        if validar_correo(correo):
+            return correo
+        print("El correo no tiene un formato válido.")

@@ -18,7 +18,8 @@ from auxiliares.utilidades import(
     solicitar_texto,
     solicitar_entero_en_rango,
     solicitar_id_usuario,
-    solicitar_si_no
+    solicitar_si_no,
+    solicitar_correo
 )
 
 from auxiliares.mensajes import(
@@ -26,4 +27,8 @@ from auxiliares.mensajes import(
     VOLVER_MENU_PRINCIPAL,
     SELECCIONE_OPCION,
     OPCION_NO_VALIDA
+)
+
+from auxiliares.validaciones import(
+    validar_correo
 )
