@@ -2,16 +2,20 @@
 
 from prettytable import PrettyTable, HRuleStyle
 
-from auxiliares import solicitar_entero
+from auxiliares import (
+    solicitar_entero_en_rango,
+    solicitar_texto,
+    solicitar_id_usuario
+)
 from negocio import get_posts, get_post_by_id, post_posts, update_post, delete_post
+
+ID_POST_MIN = 1
+ID_POST_MAX = 100
+
 
 def _solicitar_id_post():
     """Solicita un ID de publicación dentro del rango disponible."""
-    while True:
-        id_post = solicitar_entero('Ingrese ID de la publicación [1-100]: ')
-        if 1 <= id_post <= 100:
-            return id_post
-        print('El ID de la publicación debe estar entre 1 y 100.')
+    return solicitar_entero_en_rango('Ingrese ID de la publicación', ID_POST_MIN, ID_POST_MAX)
 
 
 def obtener_posts():
@@ -38,24 +42,24 @@ def obtener_post_por_id():
 
 def crear_post():
     """Solicita los datos requeridos y crea una publicación."""
-    id_usuario = solicitar_entero('Ingrese ID de usuario [1-10]: ')
-    titulo = input('Título de la Publicación: ')
-    contenido = input('Contenido de la Publicación: ')
-    
-    post_posts(id_usuario,titulo,contenido)
+    id_usuario = solicitar_id_usuario()
+    titulo = solicitar_texto('Título de la Publicación: ')
+    contenido = solicitar_texto('Contenido de la Publicación: ')
+
+    post_posts(id_usuario, titulo, contenido)
 
 
 def actualizar_post():
     """Solicita los datos de una publicación y actualiza sus campos."""
     id_post = _solicitar_id_post()
-    id_usuario = solicitar_entero('Ingrese ID de usuario [1-10]: ')
-    titulo = input('Nuevo título de la Publicación: ')
-    contenido = input('Nuevo contenido de la Publicación: ')
+    id_usuario = solicitar_id_usuario()
+    titulo = solicitar_texto('Nuevo título de la Publicación: ')
+    contenido = solicitar_texto('Nuevo contenido de la Publicación: ')
 
     update_post(id_post, id_usuario, titulo, contenido)
 
 
 def eliminar_post():
     """Solicita el ID de una publicación y la elimina."""
-    id_post = solicitar_entero('Ingrese ID de la publicación: ')
+    id_post = _solicitar_id_post()
     delete_post(id_post)

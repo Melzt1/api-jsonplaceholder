@@ -1,36 +1,24 @@
 from prettytable import PrettyTable, HRuleStyle
 
-from auxiliares import solicitar_entero
+from auxiliares import (
+    solicitar_entero_en_rango,
+    solicitar_texto,
+    solicitar_id_usuario
+)
 from negocio import (
     get_albums,
-    get_albums_by_id,
+    get_album_by_id,
     post_albums,
-    update_albums,
-    delete_albums
+    update_album,
+    delete_album
 )
 
+ID_ALBUM_MIN = 1
+ID_ALBUM_MAX = 100
+
+
 def _solicitar_id_album():
-    while True:
-        id_album = solicitar_entero('Ingrese ID del álbum [1-100]: ')
-        if 1 <= id_album <= 100:
-            return id_album
-        print('El ID del álbum debe estar entre 1 y 100.')
-
-
-def _solicitar_id_usuario():
-    while True:
-        id_usuario = solicitar_entero('Ingrese ID de usuario [1-10]: ')
-        if 1 <= id_usuario <= 10:
-            return id_usuario
-        print('El ID de usuario debe estar entre 1 y 10.')
-
-
-def _solicitar_titulo(mensaje):
-    while True:
-        titulo = input(mensaje).strip()
-        if titulo:
-            return titulo
-        print('El título no puede estar vacío.')
+    return solicitar_entero_en_rango("Ingrese ID del álbum", ID_ALBUM_MIN, ID_ALBUM_MAX)
 
 
 def obtener_albums():
@@ -43,7 +31,7 @@ def obtener_albums():
 
 def obtener_album_por_id():
     id_album = _solicitar_id_album()
-    album = get_albums_by_id(id_album)
+    album = get_album_by_id(id_album)
     if album is None:
         return
 
@@ -54,20 +42,20 @@ def obtener_album_por_id():
 
 
 def crear_album():
-    id_usuario = _solicitar_id_usuario()
-    titulo = _solicitar_titulo('Título del Álbum: ')
+    id_usuario = solicitar_id_usuario()
+    titulo = solicitar_texto("Título del Álbum: ")
 
     post_albums(id_usuario, titulo)
 
 
 def actualizar_album():
     id_album = _solicitar_id_album()
-    id_usuario = _solicitar_id_usuario()
-    titulo = _solicitar_titulo('Nuevo título del Álbum: ')
+    id_usuario = solicitar_id_usuario()
+    titulo = solicitar_texto("Nuevo título del Álbum: ")
 
-    update_albums(id_album, id_usuario, titulo)
+    update_album(id_album, id_usuario, titulo)
 
 
 def eliminar_album():
     id_album = _solicitar_id_album()
-    delete_albums(id_album)
+    delete_album(id_album)

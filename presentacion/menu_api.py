@@ -90,9 +90,7 @@ def menu_principal():
                 continue
             else:
                 print(
-                    f"Las operaciones para '{grupo}' deben ser implementadas "
-                    "por los estudiantes."
-                )
+                    f"Las operaciones para '{grupo}' estan en proceso.")
             return grupo
 
-        print("Opción no válida. Intente nuevamente.")
+        print(OPCION_NO_VALIDA)

@@ -10,8 +10,8 @@ from negocio.negocio_posts import (
 
 from negocio.negocio_albums import (
     get_albums,
-    get_albums_by_id,
+    get_album_by_id,
     post_albums,
-    update_albums,
-    delete_albums
+    update_album,
+    delete_album
 )

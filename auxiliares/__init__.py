@@ -14,10 +14,14 @@ from auxiliares.menus import(
 )
 
 from auxiliares.utilidades import(
-    solicitar_entero
+    solicitar_entero,
+    solicitar_texto,
+    solicitar_entero_en_rango,
+    solicitar_id_usuario
 )
 
 from auxiliares.mensajes import(
+    SALIR,
     VOLVER_MENU_PRINCIPAL,
     SELECCIONE_OPCION,
     OPCION_NO_VALIDA

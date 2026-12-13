@@ -33,7 +33,7 @@ def get_albums(tabla: PrettyTable):
     return tabla
 
 
-def get_albums_by_id(album_id):
+def get_album_by_id(album_id):
     respuesta = requests.get(f'{albums_url}/{album_id}')
 
     if _respuesta_exitosa(respuesta) and respuesta.content:
@@ -61,7 +61,7 @@ def post_albums(user_id, title):
         print('No se pudo crear el álbum.')
 
 
-def update_albums(album_id, user_id, title):
+def update_album(album_id, user_id, title):
     album = {
         'userId': user_id,
         'title': title
@@ -76,7 +76,7 @@ def update_albums(album_id, user_id, title):
         print(f'No se pudo actualizar el álbum {album_id}.')
 
 
-def delete_albums(album_id):
+def delete_album(album_id):
     respuesta = requests.delete(f'{albums_url}/{album_id}')
 
     if _respuesta_exitosa(respuesta):
