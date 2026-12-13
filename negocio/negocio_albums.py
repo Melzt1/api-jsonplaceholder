@@ -16,7 +16,7 @@ def get_albums(tabla: PrettyTable):
         tabla.max_width = {
             'Id': 10,
             'Id Usuario': 10,
-            'Título': 30,
+            'Título': 30
         }
 
         for album in respuesta.json():

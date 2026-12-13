@@ -26,3 +26,15 @@ def solicitar_entero_en_rango(mensaje, minimo, maximo):
 # Metodo auxiliar para reducir codigo, muchos modulos solicitan el ID user
 def solicitar_id_usuario():
     return solicitar_entero_en_rango('Ingrese ID de usuario', 1, 10)
+
+
+def solicitar_si_no(mensaje):
+    afirmativas = {'S', 'SI', 'SÍ'}
+    negativas = {'N', 'NO'}
+    while True:
+        respuesta = input(mensaje).strip().upper()
+        if respuesta in afirmativas:
+            return True
+        if respuesta in negativas:
+            return False
+        print("Respuesta no válida. Ingrese S o N.")

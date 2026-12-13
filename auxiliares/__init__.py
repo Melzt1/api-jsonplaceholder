@@ -17,7 +17,8 @@ from auxiliares.utilidades import(
     solicitar_entero,
     solicitar_texto,
     solicitar_entero_en_rango,
-    solicitar_id_usuario
+    solicitar_id_usuario,
+    solicitar_si_no
 )
 
 from auxiliares.mensajes import(

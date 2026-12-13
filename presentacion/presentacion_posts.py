@@ -36,7 +36,12 @@ def obtener_post_por_id():
 
     tabla_post = PrettyTable(hrules=HRuleStyle.ALL)
     tabla_post.field_names = ['Id', 'Id Usuario', 'Título', 'Contenido']
-    tabla_post.add_row([post['id'], post['userId'], post['title'], post['body']])
+    tabla_post.add_row([
+        post['id'], 
+        post['userId'], 
+        post['title'], 
+        post['body']
+    ])
     print(tabla_post)
 
 

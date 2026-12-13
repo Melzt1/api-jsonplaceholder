@@ -37,7 +37,11 @@ def obtener_album_por_id():
 
     tabla_album = PrettyTable(hrules=HRuleStyle.ALL)
     tabla_album.field_names = ['Id', 'Id Usuario', 'Título']
-    tabla_album.add_row([album['id'], album['userId'], album['title']])
+    tabla_album.add_row([
+        album['id'], 
+        album['userId'], 
+        album['title']
+    ])
     print(tabla_album)
 
 
