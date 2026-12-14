@@ -39,3 +39,11 @@ from negocio.negocio_photos import (
     update_photo,
     delete_photo
 )
+
+from negocio.negocio_users import (
+    get_users,
+    get_user_by_id,
+    post_users,
+    update_user,
+    delete_user
+)
