@@ -1,16 +1,18 @@
-from prettytable import PrettyTable, HRuleStyle
+"""Interfaz de usuario para las operaciones disponibles sobre albums."""
+
+from prettytable import HRuleStyle, PrettyTable
 
 from auxiliares import (
     solicitar_entero_en_rango,
+    solicitar_id_usuario,
     solicitar_texto,
-    solicitar_id_usuario
 )
 from negocio import (
-    get_albums,
+    delete_album,
     get_album_by_id,
+    get_albums,
     post_albums,
     update_album,
-    delete_album
 )
 
 ID_ALBUM_MIN = 1
@@ -36,11 +38,11 @@ def obtener_album_por_id():
         return
 
     tabla_album = PrettyTable(hrules=HRuleStyle.ALL)
-    tabla_album.field_names = ['Id', 'Id Usuario', 'Título']
+    tabla_album.field_names = ["Id", "Id Usuario", "Título"]
     tabla_album.add_row([
-        album['id'], 
-        album['userId'], 
-        album['title']
+        album["id"],
+        album["userId"],
+        album["title"],
     ])
     print(tabla_album)
 

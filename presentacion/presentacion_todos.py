@@ -1,19 +1,19 @@
-"""Interfaz de usuario para las operaciones disponibles sobre tareas."""
+"""Interfaz de usuario para las operaciones disponibles sobre todos."""
 
-from prettytable import PrettyTable, HRuleStyle
+from prettytable import HRuleStyle, PrettyTable
 
 from auxiliares import (
     solicitar_entero_en_rango,
-    solicitar_texto,
+    solicitar_id_usuario,
     solicitar_si_no,
-    solicitar_id_usuario
+    solicitar_texto,
 )
 from negocio import (
-    get_todos,
+    delete_todo,
     get_todo_by_id,
+    get_todos,
     post_todos,
     update_todo,
-    delete_todo
 )
 
 ID_TODO_MIN = 1
@@ -39,12 +39,12 @@ def obtener_todo_por_id():
         return
 
     tabla_todo = PrettyTable(hrules=HRuleStyle.ALL)
-    tabla_todo.field_names = ['Id', 'Id Usuario', 'Título', 'Estado']
+    tabla_todo.field_names = ["Id", "Id Usuario", "Título", "Estado"]
     tabla_todo.add_row([
-        todo['id'],
-        todo['userId'],
-        todo['title'],
-        'Completado' if todo['completed'] else 'No completado'
+        todo["id"],
+        todo["userId"],
+        todo["title"],
+        "Completado" if todo["completed"] else "No completado",
     ])
     print(tabla_todo)
 

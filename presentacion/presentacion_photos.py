@@ -1,16 +1,18 @@
-from prettytable import PrettyTable, HRuleStyle
+"""Interfaz de usuario para las operaciones disponibles sobre photos."""
+
+from prettytable import HRuleStyle, PrettyTable
 
 from auxiliares import (
     solicitar_entero_en_rango,
     solicitar_texto,
-    solicitar_url
+    solicitar_url,
 )
 from negocio import (
-    get_photos,
+    delete_photo,
     get_photo_by_id,
+    get_photos,
     post_photo,
     update_photo,
-    delete_photo
 )
 
 ID_FOTO_MIN = 1
@@ -24,7 +26,7 @@ def _solicitar_id_photo():
 
 
 def _solicitar_id_album():
-    return solicitar_entero_en_rango("Ingrese ID del album", ID_ALBUM_MIN, ID_ALBUM_MAX)
+    return solicitar_entero_en_rango("Ingrese ID del álbum", ID_ALBUM_MIN, ID_ALBUM_MAX)
 
 
 def obtener_photos():
@@ -42,31 +44,33 @@ def obtener_photo_por_id():
         return
 
     tabla_photo = PrettyTable(hrules=HRuleStyle.ALL)
-    tabla_photo.field_names = ['Id', 'Id Álbum', 'Título', 'URL', 'URL miniatura']
+    tabla_photo.field_names = ["Id", "Id Álbum", "Título", "URL", "URL miniatura"]
     tabla_photo.add_row([
-        photo['id'],
-        photo['albumId'],
-        photo['title'],
-        photo['url'],
-        photo['thumbnailUrl']
+        photo["id"],
+        photo["albumId"],
+        photo["title"],
+        photo["url"],
+        photo["thumbnailUrl"],
     ])
     print(tabla_photo)
 
 
 def crear_photo():
     id_album = _solicitar_id_album()
-    titulo = solicitar_texto("Ingrese el Titulo: ")
-    url = solicitar_url("Ingrese la URL (ej. https://ejemplo.com): ")  # Se valida el formato
-    url_miniatura = solicitar_url("Ingrese la URL de la miniatura: ") # Se valida el formato     
+    titulo = solicitar_texto("Ingrese el Título: ")
+    url = solicitar_url("Ingrese la URL (ej. https://ejemplo.com): ")
+    url_miniatura = solicitar_url("Ingrese la URL de la miniatura: ")
+
     post_photo(id_album, titulo, url, url_miniatura)
 
 
 def actualizar_photo():
     id_photo = _solicitar_id_photo()
     id_album = _solicitar_id_album()
-    titulo = solicitar_texto("Ingrese el Titulo: ")
-    url = solicitar_url("Ingrese la URL (ej. https://ejemplo.com): ")  # Se valida el formato
-    url_miniatura = solicitar_url("Ingrese la URL de la miniatura: ") # Se valida el formato     
+    titulo = solicitar_texto("Ingrese el Título: ")
+    url = solicitar_url("Ingrese la URL (ej. https://ejemplo.com): ")
+    url_miniatura = solicitar_url("Ingrese la URL de la miniatura: ")
+
     update_photo(id_photo, id_album, titulo, url, url_miniatura)
 
 

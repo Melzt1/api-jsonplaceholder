@@ -10,10 +10,12 @@ Organizada en capas: `auxiliares` (utilidades y constantes), `negocio`
 ## Características
 
 - Menú principal con los seis recursos de JSONPlaceholder.
-- Submenú por recurso con `GET (todos)`, `GET por ID`, `POST`, `PUT` y `DELETE`.
+- Submenú por recurso con opciones para consultar todos, consultar por ID, crear, actualizar y eliminar.
 - Validación de IDs, textos, correos y URLs.
 - Resultados en tablas con [PrettyTable](https://pypi.org/project/prettytable/).
-- Mensajes según el código HTTP de la respuesta (2xx).
+- Mensajes de éxito para respuestas 2xx y de error con el código HTTP.
+- Tiempo de espera y manejo de errores de conexión.
+- Aviso de que los cambios de JSONPlaceholder son simulados.
 
 ## Requisitos
 
@@ -22,6 +24,11 @@ Organizada en capas: `auxiliares` (utilidades y constantes), `negocio`
 - [`prettytable`](https://pypi.org/project/prettytable/)
 
 Las dependencias están en `requirements.txt`:
+
+```text
+prettytable==3.19.0
+requests==2.34.2
+```
 
 ## Instalación
 
@@ -44,6 +51,7 @@ api-jsonplaceholder/
 ├── auxiliares/
 │   ├── mensajes.py        # Textos del menú
 │   ├── menus.py           # Grupos de datos disponibles
+│   ├── respuestas.py      # Solicitudes HTTP y respuestas
 │   ├── urls.py            # URLs de los recursos
 │   ├── utilidades.py      # Solicitud y validación de entradas
 │   └── validaciones.py    # Validación de correo y URL
@@ -72,6 +80,7 @@ api-jsonplaceholder/
 | `auxiliares/urls.py` | URLs de los recursos de la API |
 | `auxiliares/menus.py` | Grupos del menú principal |
 | `auxiliares/mensajes.py` | Textos reutilizables |
+| `auxiliares/respuestas.py` | Enviar solicitudes, validar 2xx y avisar de cambios simulados |
 | `auxiliares/utilidades.py` | Solicitar enteros, textos, correos, URLs y S/N |
 | `auxiliares/validaciones.py` | Validar correo y URL |
 | `negocio/*.py` | Construir y enviar las solicitudes HTTP |
@@ -99,7 +108,7 @@ api-jsonplaceholder/
 | 3 | `POST` | Crea un registro de prueba |
 | 4 | `PUT /{id}` | Reemplaza un registro de prueba |
 | 5 | `DELETE /{id}` | Elimina un registro de prueba |
-| 6 | — | Vuelve al menú principal |
+| 6 | — | Regresa al menú principal |
 
 ## Nota sobre JSONPlaceholder
 
