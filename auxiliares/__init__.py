@@ -26,7 +26,8 @@ from auxiliares.utilidades import(
 from auxiliares.mensajes import(
     SALIR,
     VOLVER_MENU_PRINCIPAL,
-    SELECCIONE_OPCION,
+    SELECCIONE_GRUPO,
+    SELECCIONE_OPERACION,
     OPCION_NO_VALIDA
 )
 
